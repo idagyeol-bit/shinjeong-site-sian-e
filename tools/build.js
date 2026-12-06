@@ -3010,6 +3010,26 @@ const clientsCheck = () => {   // 합이 맞지 않으면 만들지 않는다
   if (sum(k.list) !== k.total) throw new Error(`clients.list 합(${sum(k.list)})이 total(${k.total})과 다릅니다`);
   if (sum(k.robotSum) !== k.robotTotal || k.robot.length !== k.robotTotal) throw new Error(`clients.robotSum 합(${sum(k.robotSum)}) · robot 줄 수(${k.robot.length})가 robotTotal(${k.robotTotal})과 다릅니다`);
 };
+/* 시안E 2차 (2026-12-07 이다결 님 지시 '사진 첫 화면', 설정 look.heroPhoto — hero.flow.years.on 일 때만): 첫 화면 위쪽을 실물 사진 네 장면 + 지나가는 발주처 줄로.
+   글은 hero.flow.years 의 title · items, 사진은 years.photos [사진 번호, 자리], 발주처는 clients 묶음 그대로(여기에 손으로 친 글 · 숫자 없음). 사진 설명은 PHOTOS 의 alt 그대로.
+   장면 1 사진만 바로 받고 나머지 셋은 js/hero-photo.js 가 첫 화면이 뜬 뒤 받는다(data-src). 모양은 css/site.css 맨 아래 '시안E 2차' */
+const heroPhotoOn = () => !!(CFG.look && CFG.look.heroPhoto) && CFG.frame.hero === 'flow' && !!(CFG.hero.flow.years && CFG.hero.flow.years.on);
+function heroPhotoTop(y, t, K, meta) {
+  if (!Array.isArray(y.photos) || y.photos.length !== y.items.length) configError('hero.flow.years.photos 는 items 와 같은 수(' + y.items.length + ')여야 합니다.');
+  const im = ([id, pos, tall], i) => {
+    const p = P(id);
+    if (!p || /^(AI|U)\d/.test(id)) configError('hero.flow.years.photos 의 사진 ' + id + ' 은(는) 쓸 수 없습니다(사진 목록에 있는 실물 사진만).');
+    const big = p.sizes.filter((w) => w >= 1599), d = i ? 'data-' : '';
+    return `<img ${d}src="assets/photos/${id}-${big[0]}.jpg" ${d}srcset="${big.map((w) => `assets/photos/${id}-${w}.jpg ${w}w`).join(', ')}" sizes="100vw" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" decoding="async"${i ? '' : ' fetchpriority="high"'} style="object-position:${esc(pos)}${tall ? `;--hp-mh:${esc(tall)}` : ''}">`;
+  };
+  const slide = (it, i) => `<div class="hp-sl${i ? '' : ' on'}">${im(y.photos[i], i)}<div class="hp-tx">${i ? `<p class="hp-k" aria-hidden="true">${t(y.title)}</p>` : `<h1 id="hxt" class="hp-k">${t(y.title)}</h1>`}<b class="hp-n">${t(it[0])}${it[1] ? `<small>${t(it[1])}</small>` : ''}</b><p class="hp-p">${t(it[2])}</p></div></div>`;
+  const btn = (it, i) => `<button type="button" class="hp-b${i ? '' : ' on'}" aria-pressed="${i ? 'false' : 'true'}"><b>${t(it[0])}${t(it[1])}</b><span>${t(it[2])}</span></button>`;
+  const group = K ? `<span class="hp-cl__g">${K.home.map(([n, c]) => `<span class="hp-cl__i"><b>${esc(n)}</b><em>${c}건</em></span>`).join('')}</span>` : '';
+  const row = K ? `<div class="hp-clw"><div class="wrap"><a class="hp-cl" href="cases.html" aria-label="${esc(`${K.copy.homeTitle} ${K.period}: ${K.home.map(([n, c]) => `${n} ${c}건`).join(', ')}`)}"><span class="hp-cl__k"><b>${esc(K.copy.homeTitle)}</b><small>${esc(K.period)}</small></span><span class="hp-cl__v" aria-hidden="true"><span class="hp-cl__t">${group}${group}</span></span></a></div></div>\n` : '';
+  return `<div class="hp-st" id="hp">${y.items.map(slide).join('\n')}
+<div class="hp-bt">${y.items.map(btn).join('')}</div></div>
+${row}${meta}`;
+}
 function heroFlow() {
   const f = CFG.hero.flow;
   const vars = { founded: C.founded, lab: FLOW.lab, gensN: PROCESS.generations.length, patentsN: COMPANY17.patents.length };
@@ -3037,10 +3057,16 @@ function heroFlow() {
   const btn = f.actions.find((x) => x.kind === 'btn');
   /* 시안D 11차: look.clients 가 켜지면 탭 줄 바로 아래에 '주요 발주처' 줄(글자만 · 줄 전체가 적용 사례로). 숫자 탭이 넘어가도 움직이지 않는다. 휴대폰은 앞의 homeMobile 곳 + '외 N곳' */
   const K = clientsOn() ? CFG.clients : null;
+  const metaNote = `<!-- 영문판(tools/build-en-lite.js)이 읽는 첫 화면 숫자 줄 — 화면에는 보이지 않는다: <ul class="meta">${f.meta.map(([n]) => `<li><b>${t(n)}</b></li>`).join('')}</ul> -->`;
+  if (heroPhotoOn()) {   // 시안E 2차
+    const w0 = html.indexOf('<div class="wrap"><div class="hxh">');
+    if (w0 < 0) throw new Error('시안E 2차: 첫 화면 틀에서 바꿀 자리를 찾지 못했습니다.');
+    return html.slice(0, w0).replace('<section class="hx"', '<section class="hx hp-on"') + heroPhotoTop(y, t, K, metaNote) + '<div class="wrap">' + html.slice(z0);
+  }
   const clRow = K ? `\n<a class="hy__cl" href="cases.html"><span class="hy__cl-k"><b>${esc(K.copy.homeTitle)}</b><small>${esc(K.period)}</small></span><span class="hy__cl-l">${K.home.map(([n, c], i) => `<span class="hy__cl-i${i >= K.homeMobile ? ' hy__cl-x' : ''}"><b>${esc(n)}</b><em>${c}건</em></span>`).join('')}${K.home.length > K.homeMobile ? `<span class="hy__cl-i hy__cl-m">외 ${K.home.length - K.homeMobile}곳</span>` : ''}</span></a>` : '';
   const stage = `<div class="hy${K ? ' hy--cl' : ''}" id="hy"><h1 id="hxt" class="hy__h">${t(y.title)}</h1>
 <div class="hy__st" aria-hidden="true">${y.items.map((it, i) => `<div class="hy__i hy__i--${i + 1}${i ? '' : ' on'}"><b class="hy__n">${t(it[0])}${it[1] ? `<small>${t(it[1])}</small>` : ''}</b><span class="hy__p">${t(it[2])}</span></div>`).join('')}</div>
-<div class="hy__b"><div class="hy__tabs">${y.items.map((it, i) => `<button type="button" class="hy__tab${i ? '' : ' on'}" aria-pressed="${i ? 'false' : 'true'}"><b>${t(it[0])}${t(it[1])}</b><span>${t(it[4])}</span></button>`).join('')}</div>${btn ? `<a class="hy__cta" href="${esc(btn.href)}">${t(btn.label)} ${arrow(18)}</a>` : ''}</div>${clRow}<!-- 영문판(tools/build-en-lite.js)이 읽는 첫 화면 숫자 줄 — 화면에는 보이지 않는다: <ul class="meta">${f.meta.map(([n]) => `<li><b>${t(n)}</b></li>`).join('')}</ul> --></div>
+<div class="hy__b"><div class="hy__tabs">${y.items.map((it, i) => `<button type="button" class="hy__tab${i ? '' : ' on'}" aria-pressed="${i ? 'false' : 'true'}"><b>${t(it[0])}${t(it[1])}</b><span>${t(it[4])}</span></button>`).join('')}</div>${btn ? `<a class="hy__cta" href="${esc(btn.href)}">${t(btn.label)} ${arrow(18)}</a>` : ''}</div>${clRow}${metaNote}</div>
 `;
   return html.slice(0, a0) + stage + html.slice(z0);
 }
@@ -3102,7 +3128,7 @@ pages['index.html'] = () => {
   }) + header('home', null, 'index.html') + `
 <main id="main">
 
-` + (CFG.home.sections.some((s) => s.id === 'trust') ? '' : `<!-- trust-numbers ${TRUST.map((t) => t.n).join(' ')} -->\n`) + frame('hero')() + '\n' + CFG.home.sections.map((s) => S[s.id](s.bg)).join('\n') + '\n' + cta({ home: true }) + MAIN_END + footer() + foot((CFG.frame.hero === 'reel' ? ['reel.js'] : CFG.frame.hero === 'slides' ? ['hero-slides.js'] : CFG.frame.hero === 'lines' ? ['hero-lines.js'] : CFG.frame.hero === 'statement' ? ['hero-statement.js'] : CFG.frame.hero === 'film' ? ['hero-film.js'] : CFG.frame.hero === 'story' ? ['hero-story.js'] : CFG.frame.hero === 'flow' ? ['hero-flow.js'] : []).concat(CFG.frame.hero === 'slides' && CFG.hero.scenes.some((sc) => sc.cine) ? ['heroB3d.js'] : []).concat(CFG.frame.hero === 'slides' && CFG.hero.scenes.some((sc) => sc.video) ? ['heroB-video.js'] : []).concat(CFG.home.sections.some((s) => s.id === 'whatB') ? ['biz-stack.js'] : []));
+` + (CFG.home.sections.some((s) => s.id === 'trust') ? '' : `<!-- trust-numbers ${TRUST.map((t) => t.n).join(' ')} -->\n`) + frame('hero')() + '\n' + CFG.home.sections.map((s) => S[s.id](s.bg)).join('\n') + '\n' + cta({ home: true }) + MAIN_END + footer() + foot((CFG.frame.hero === 'reel' ? ['reel.js'] : CFG.frame.hero === 'slides' ? ['hero-slides.js'] : CFG.frame.hero === 'lines' ? ['hero-lines.js'] : CFG.frame.hero === 'statement' ? ['hero-statement.js'] : CFG.frame.hero === 'film' ? ['hero-film.js'] : CFG.frame.hero === 'story' ? ['hero-story.js'] : CFG.frame.hero === 'flow' ? ['hero-flow.js'].concat(heroPhotoOn() ? ['hero-photo.js'] : []) : []).concat(CFG.frame.hero === 'slides' && CFG.hero.scenes.some((sc) => sc.cine) ? ['heroB3d.js'] : []).concat(CFG.frame.hero === 'slides' && CFG.hero.scenes.some((sc) => sc.video) ? ['heroB-video.js'] : []).concat(CFG.home.sections.some((s) => s.id === 'whatB') ? ['biz-stack.js'] : []));
 };
 
 /* ---------- 2. 사업분야 ---------- */
