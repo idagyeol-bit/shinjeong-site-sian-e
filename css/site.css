@@ -6421,3 +6421,67 @@ main.s6l-list .finder__rec{font-size:14px;color:#2f8f31;font-variant-numeric:tab
   #hx .hp-cl__g+.hp-cl__g{display:none}
   #hx .hp-cl__v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
 }
+
+/* ===== 시안E 4차 (2026-12-08 이다결 님 지시 '가 안 고친 것', 설정 look.heroReel): 메인 첫 화면 사진 무대 = 밝은 실물 사진 가득 + 서 있는 제목 · 세로로 굴러 바뀌는 큰 글자 네 칸 · 아래 한 줄 =====
+   저절로 넘어가지 않는다(시간 줄 · 숫자 단추 없음). 좌우 구역의 화살표 · 밀기 · ← → 키로 넘긴다(js/hero-reel.js). 스크립트가 없으면 장면 1이 그대로 보이고 화살표는 없다.
+   사진에는 필터를 걸지 않는다 — 가림(.hr-shade)은 글자 뒤 가운데와 위아래 끝만 옅게. 지나가는 발주처 줄은 2차(hp-cl…) 그대로. 시안D 13차 움직임 규칙은 2차와 같이 이 첫 화면에서만 푼다.
+   다듬기(같은 날 이다결 님): 넓은 화면에서도 큰 글자 네 칸 묶음은 노트북 너비(1286px)까지만 · 밝은 사진(W05) 위에서 읽히게 글자 그림자를 겹치고 사진 설명 뒤에 옅은 남색 바탕(사진에는 손대지 않음) */
+#hx .hr-st{position:relative;height:clamp(480px,48vw,700px);overflow:hidden;color:#fff;background:#dfe4e8;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+#hx .hr-st:focus-visible{outline:none}
+#hx .hr-st:focus-visible::after{content:"";position:absolute;inset:6px;z-index:7;border:2px solid #fff;pointer-events:none}
+#hx .hr-sc{position:absolute;inset:0;z-index:1;visibility:hidden}
+#hx .hr-sc.on{visibility:visible;z-index:2}
+#hx .hr-sc.in{visibility:visible;z-index:3;animation:hr-wipeR 1.1s cubic-bezier(.76,0,.24,1) both}
+#hx .hr-st.back .hr-sc.in{animation-name:hr-wipeL}
+@keyframes hr-wipeR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}   /* 다음: 오른쪽에서 열림 */
+@keyframes hr-wipeL{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}   /* 이전: 왼쪽에서 열림 */
+#hx .hr-sc img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;will-change:transform}
+#hx .hr-sc.on img,#hx .hr-sc.in img{animation:var(--mv) 12s linear both}
+@keyframes hr-mvA{from{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes hr-mvB{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(-.6%,0,0)}}
+@keyframes hr-mvC{from{transform:scale(1.05) translate3d(1%,0,0)}to{transform:scale(1.05) translate3d(-1%,0,0)}}
+@keyframes hr-mvD{from{transform:scale(1)}to{transform:scale(1.05)}}
+#hx .hr-shade{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(70% 62% at 50% 50%,rgba(8,26,48,.46) 0,rgba(8,26,48,.24) 55%,rgba(8,26,48,0) 100%),linear-gradient(180deg,rgba(8,26,48,.22) 0,rgba(8,26,48,0) 22%,rgba(8,26,48,0) 74%,rgba(8,26,48,.3) 100%)}
+#hx .hr-ui{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 clamp(24px,2.93vw,40px);text-align:center;pointer-events:none}
+#hx .hr-k{margin:0;font-size:clamp(14px,1.61vw,22px);font-weight:600;line-height:1.45;letter-spacing:.005em;color:#fff;word-break:keep-all;text-wrap:balance;text-shadow:0 0 3px rgba(8,26,48,.6),0 1px 14px rgba(8,26,48,.75),0 0 30px rgba(8,26,48,.55)}
+#hx .hr-reels{--h:clamp(60px,10.98vw,150px);width:100%;max-width:1286px;display:flex;justify-content:space-between;height:var(--h);margin-top:20px;padding:0 clamp(6px,8.05vw,110px);overflow:hidden;font-size:clamp(52px,9.37vw,128px);font-weight:800;line-height:var(--h);letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 2px 26px rgba(8,26,48,.45)}
+#hx .hr-reel{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.76,0,.24,1);will-change:transform}
+#hx .hr-reel:nth-child(2){transition-delay:.06s}
+#hx .hr-reel:nth-child(3){transition-delay:.12s}
+#hx .hr-reel:nth-child(4){transition-delay:.18s}
+#hx .hr-reel span{display:block;flex:none;height:var(--h);white-space:nowrap}
+#hx .hr-txs{position:relative;align-self:stretch;height:56px;margin-top:22px}
+#hx .hr-tx{position:absolute;left:0;right:0;top:0;margin:0;font-size:clamp(17px,2.34vw,32px);font-weight:700;line-height:1.4;letter-spacing:-.01em;color:#fff;word-break:keep-all;text-wrap:balance;text-shadow:0 0 3px rgba(8,26,48,.45),0 1px 16px rgba(8,26,48,.7),0 0 34px rgba(8,26,48,.45);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+#hx .hr-tx.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .5s,transform .8s cubic-bezier(.2,.7,.2,1) .5s,visibility 0s linear .22s}
+#hx .hr-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#hx .hr-nav{position:absolute;top:0;bottom:0;z-index:6;display:flex;align-items:center;width:26%;padding:0;border:0;background:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#hx .hr-nav[hidden]{display:none}
+#hx .hr-prev{left:0;justify-content:flex-start;padding-left:34px}
+#hx .hr-next{right:0;justify-content:flex-end;padding-right:34px}
+#hx .hr-nav i{display:flex;flex:none;align-items:center;justify-content:center;width:clamp(48px,4.98vw,68px);aspect-ratio:1;border:1.5px solid rgba(255,255,255,.9);border-radius:50%;background:rgba(8,26,48,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .28s ease,transform .38s cubic-bezier(.2,.7,.2,1),background .2s ease}
+#hx .hr-prev i{transform:translateX(-14px)}
+#hx .hr-next i{transform:translateX(14px)}
+#hx .hr-nav:focus-visible i,#hx .hr-st.hint .hr-next i{opacity:1;transform:none}
+@media (hover:hover){#hx .hr-nav:hover i{opacity:1;transform:none}}
+#hx .hr-nav:active i{background:rgba(8,26,48,.55)}
+#hx .hr-nav:focus-visible{outline:none}
+#hx .hr-nav:focus-visible i{outline:2px solid #fff;outline-offset:3px}
+#hx .hr-nav svg{width:38%;height:38%}
+#hx .hr-idx,#hx .hr-cap{position:absolute;z-index:5;bottom:26px;margin:0;line-height:1.4;pointer-events:none}
+#hx .hr-idx{left:50%;transform:translateX(-50%);font-size:14px;font-weight:500;letter-spacing:.14em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 3px rgba(8,26,48,.7),0 1px 10px rgba(8,26,48,.8)}
+#hx .hr-cap{right:40px;font-size:12.5px;padding:5px 10px;margin:0 -10px -5px 0;border-radius:4px;background:rgba(8,26,48,.42);color:rgba(255,255,255,.95)}
+/* 마우스 없는 화면 · 좁은 화면: 화살표가 늘 보이고 아래쪽에 선다 */
+@media (hover:none),(max-width:640px){
+  #hx .hr-nav{align-items:flex-end;width:20%;padding-bottom:54px}
+  #hx .hr-nav i{opacity:.85;transform:none}
+}
+@media (max-width:640px){
+  #hx .hr-reels{padding:0 6px}
+  #hx .hr-prev{padding-left:10px}
+  #hx .hr-next{padding-right:10px}
+  #hx .hr-cap{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  #hx .hr-sc.in,#hx .hr-sc.on img,#hx .hr-sc.in img{animation:none}
+  #hx .hr-reel,#hx .hr-tx,#hx .hr-tx.on,#hx .hr-nav i{transition:none}
+}

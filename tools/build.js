@@ -3016,7 +3016,34 @@ const clientsCheck = () => {   // 합이 맞지 않으면 만들지 않는다
    글은 hero.flow.years 의 title · items, 사진은 years.photos [사진 번호, 자리], 발주처는 clients 묶음 그대로(여기에 손으로 친 글 · 숫자 없음). 사진 설명은 PHOTOS 의 alt 그대로.
    장면 1 사진만 바로 받고 나머지 셋은 js/hero-photo.js 가 첫 화면이 뜬 뒤 받는다(data-src). 모양은 css/site.css 맨 아래 '시안E 2차' */
 const heroPhotoOn = () => !!(CFG.look && CFG.look.heroPhoto) && CFG.frame.hero === 'flow' && !!(CFG.hero.flow.years && CFG.hero.flow.years.on);
-function heroPhotoTop(y, t, K, meta) {
+/* 시안E 4차 (2026-12-08 이다결 님 지시 '가 안 고친 것', 설정 look.heroReel — look.heroPhoto 가 켜져 있을 때만): 2차의 사진 무대(hp-st) 자리를 '굴러 바뀌는 큰 글자 네 칸 + 좌우 화살표' 무대로.
+   장면은 hero.flow.years.reel. 글자는 손으로 치지 않고 근거 자리에서 읽는다 — {founded} · {lab} 연혁, {item0} · {item1} years.items 의 설명, {robotFrom} · {robotPeriod} · {robotJob} clients 의 로봇 투입 공사(무인 솔루션 쪽과 같은 글), {slogan} 무인 솔루션 쪽 머리의 회사 표어.
+   글자로 된 큰 글자(안전제일)는 그 장면 사진의 설명(alt)에 있는 말이어야 한다 — 사진과 글자는 함께만 바꾼다. 움직임 js/hero-reel.js, 모양 css/site.css 맨 아래 '시안E 4차' */
+const heroReelOn = () => heroPhotoOn() && !!CFG.look.heroReel;
+function heroReelStage(y, vars) {
+  const K = CFG.clients, R = y.reel || [];
+  const V = Object.assign({}, vars, { item0: fill(y.items[0][2], vars), item1: fill(y.items[1][2], vars), robotPeriod: K.robotPeriod, robotFrom: K.robotPeriod.split('~')[0], robotJob: `${K.copy.robotTitle} ${K.robotTotal}건`, slogan: CFG.pages.unmanned.quote.replace(/[“”"]/g, '').replace(/\.$/, '') });
+  const S = R.map((r, i) => {
+    const p = P(r.photo), big = Array.from(fill(r.big, V)), o = { p, pos: r.pos, big, line: fill(r.line, V), say: fill(r.say || r.big, V) };
+    if (!p || /^(AI|U)\d/.test(r.photo)) configError(`hero.flow.years.reel 의 사진 ${r.photo} 은(는) 쓸 수 없습니다(사진 목록에 있는 실물 사진만).`);
+    if (big.length !== 4 || /[{}]/.test(big.join('') + o.line + o.say)) configError(`hero.flow.years.reel 장면 ${i + 1}: 큰 글자는 네 칸이어야 하고, 자리표시가 모두 채워져야 합니다 (${big.join('')} · ${o.line}).`);
+    if (!/^\d{4}$/.test(big.join('')) && !p.alt.includes(big.join(''))) configError(`hero.flow.years.reel 장면 ${i + 1}: 큰 글자 '${big.join('')}' 이(가) 사진 ${r.photo} 의 설명에 없습니다. 사진과 글자는 함께 바꿉니다.`);
+    return o;
+  });
+  if (S.length < 2) configError('hero.flow.years.reel 에 장면이 둘 이상 있어야 합니다.');
+  const no = (n) => String(n).padStart(2, '0');
+  const pic = ({ p, pos }, i) => { const d = i ? 'data-' : '', f = (w) => `assets/photos/${p.id}-${w}.jpg`; return `<img ${d}src="${f(p.sizes.find((w) => w >= 1600) || p.sizes[p.sizes.length - 1])}" ${d}srcset="${p.sizes.map((w) => `${f(w)} ${w}w`).join(', ')}" sizes="100vw" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" decoding="async" draggable="false"${i ? '' : ' fetchpriority="high"'} style="object-position:${esc(pos)}">`; };
+  const nav = (cls, label, d) => `<button type="button" class="hr-nav ${cls}" aria-label="${label}" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></i></button>`;
+  return `<div class="hr-st" id="hr" role="group" aria-roledescription="carousel" aria-label="${esc(C.brand)} 소개 네 장면" tabindex="0">
+${S.map((s, i) => `<div class="hr-sc${i ? '' : ' on'}" style="--mv:hr-mv${'ABCD'[i % 4]}">${pic(s, i)}</div>`).join('\n')}
+<div class="hr-shade"></div>
+<div class="hr-ui"><h1 id="hxt" class="hr-k">${esc(fill(y.title, V))}</h1>
+<div class="hr-reels" aria-hidden="true">${[0, 1, 2, 3].map((c) => `<div class="hr-reel">${S.map((s) => `<span>${esc(s.big[c])}</span>`).join('')}</div>`).join('')}</div>
+<div class="hr-txs" aria-live="polite">${S.map((s, i) => `<p class="hr-tx${i ? '' : ' on'}"><span class="hr-sr">${esc(s.say)} </span>${esc(s.line)}</p>`).join('')}</div></div>
+${nav('hr-prev', '이전 장면', 'M20 12H5M11 5l-7 7 7 7')}${nav('hr-next', '다음 장면', 'M4 12h15M13 5l7 7-7 7')}
+<p class="hr-idx" aria-hidden="true">${no(1)} / ${no(S.length)}</p><p class="hr-cap" aria-hidden="true">${esc(S[0].p.alt)}</p></div>`;
+}
+function heroPhotoTop(y, t, K, meta, vars) {
   if (!Array.isArray(y.photos) || y.photos.length !== y.items.length) configError('hero.flow.years.photos 는 items 와 같은 수(' + y.items.length + ')여야 합니다.');
   const im = ([id, pos, tall], i) => {
     const p = P(id);
@@ -3028,6 +3055,7 @@ function heroPhotoTop(y, t, K, meta) {
   const btn = (it, i) => `<button type="button" class="hp-b${i ? '' : ' on'}" aria-pressed="${i ? 'false' : 'true'}"><b>${t(it[0])}${t(it[1])}</b><span>${t(it[2])}</span></button>`;
   const group = K ? `<span class="hp-cl__g">${K.home.map(([n, c]) => `<span class="hp-cl__i"><b>${esc(n)}</b><em>${c}건</em></span>`).join('')}</span>` : '';
   const row = K ? `<div class="hp-clw"><div class="wrap"><a class="hp-cl" href="cases.html" aria-label="${esc(`${K.copy.homeTitle} ${K.period}: ${K.home.map(([n, c]) => `${n} ${c}건`).join(', ')}`)}"><span class="hp-cl__k"><b>${esc(K.copy.homeTitle)}</b><small>${esc(K.period)}</small></span><span class="hp-cl__v" aria-hidden="true"><span class="hp-cl__t">${group}${group}</span></span></a></div></div>\n` : '';
+  if (heroReelOn()) return `${heroReelStage(y, vars)}\n${row}${meta}`;   // 시안E 4차: 무대만 바꾸고 발주처 줄은 그대로
   return `<div class="hp-st" id="hp">${y.items.map(slide).join('\n')}
 <div class="hp-bt">${y.items.map(btn).join('')}</div></div>
 ${row}${meta}`;
@@ -3063,7 +3091,7 @@ function heroFlow() {
   if (heroPhotoOn()) {   // 시안E 2차
     const w0 = html.indexOf('<div class="wrap"><div class="hxh">');
     if (w0 < 0) throw new Error('시안E 2차: 첫 화면 틀에서 바꿀 자리를 찾지 못했습니다.');
-    return html.slice(0, w0).replace('<section class="hx"', '<section class="hx hp-on"') + heroPhotoTop(y, t, K, metaNote) + '<div class="wrap">' + html.slice(z0);
+    return html.slice(0, w0).replace('<section class="hx"', '<section class="hx hp-on"') + heroPhotoTop(y, t, K, metaNote, vars) + '<div class="wrap">' + html.slice(z0);
   }
   const clRow = K ? `\n<a class="hy__cl" href="cases.html"><span class="hy__cl-k"><b>${esc(K.copy.homeTitle)}</b><small>${esc(K.period)}</small></span><span class="hy__cl-l">${K.home.map(([n, c], i) => `<span class="hy__cl-i${i >= K.homeMobile ? ' hy__cl-x' : ''}"><b>${esc(n)}</b><em>${c}건</em></span>`).join('')}${K.home.length > K.homeMobile ? `<span class="hy__cl-i hy__cl-m">외 ${K.home.length - K.homeMobile}곳</span>` : ''}</span></a>` : '';
   const stage = `<div class="hy${K ? ' hy--cl' : ''}" id="hy"><h1 id="hxt" class="hy__h">${t(y.title)}</h1>
@@ -3130,7 +3158,7 @@ pages['index.html'] = () => {
   }) + header('home', null, 'index.html') + `
 <main id="main">
 
-` + (CFG.home.sections.some((s) => s.id === 'trust') ? '' : `<!-- trust-numbers ${TRUST.map((t) => t.n).join(' ')} -->\n`) + frame('hero')() + '\n' + CFG.home.sections.map((s) => S[s.id](s.bg)).join('\n') + '\n' + cta({ home: true }) + MAIN_END + footer() + foot((CFG.frame.hero === 'reel' ? ['reel.js'] : CFG.frame.hero === 'slides' ? ['hero-slides.js'] : CFG.frame.hero === 'lines' ? ['hero-lines.js'] : CFG.frame.hero === 'statement' ? ['hero-statement.js'] : CFG.frame.hero === 'film' ? ['hero-film.js'] : CFG.frame.hero === 'story' ? ['hero-story.js'] : CFG.frame.hero === 'flow' ? ['hero-flow.js'].concat(heroPhotoOn() ? ['hero-photo.js'] : []) : []).concat(CFG.frame.hero === 'slides' && CFG.hero.scenes.some((sc) => sc.cine) ? ['heroB3d.js'] : []).concat(CFG.frame.hero === 'slides' && CFG.hero.scenes.some((sc) => sc.video) ? ['heroB-video.js'] : []).concat(CFG.home.sections.some((s) => s.id === 'whatB') ? ['biz-stack.js'] : []));
+` + (CFG.home.sections.some((s) => s.id === 'trust') ? '' : `<!-- trust-numbers ${TRUST.map((t) => t.n).join(' ')} -->\n`) + frame('hero')() + '\n' + CFG.home.sections.map((s) => S[s.id](s.bg)).join('\n') + '\n' + cta({ home: true }) + MAIN_END + footer() + foot((CFG.frame.hero === 'reel' ? ['reel.js'] : CFG.frame.hero === 'slides' ? ['hero-slides.js'] : CFG.frame.hero === 'lines' ? ['hero-lines.js'] : CFG.frame.hero === 'statement' ? ['hero-statement.js'] : CFG.frame.hero === 'film' ? ['hero-film.js'] : CFG.frame.hero === 'story' ? ['hero-story.js'] : CFG.frame.hero === 'flow' ? ['hero-flow.js'].concat(heroReelOn() ? ['hero-reel.js'] : heroPhotoOn() ? ['hero-photo.js'] : []) : []).concat(CFG.frame.hero === 'slides' && CFG.hero.scenes.some((sc) => sc.cine) ? ['heroB3d.js'] : []).concat(CFG.frame.hero === 'slides' && CFG.hero.scenes.some((sc) => sc.video) ? ['heroB-video.js'] : []).concat(CFG.home.sections.some((s) => s.id === 'whatB') ? ['biz-stack.js'] : []));
 };
 
 /* ---------- 2. 사업분야 ---------- */

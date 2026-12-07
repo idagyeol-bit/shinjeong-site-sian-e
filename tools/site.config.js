@@ -154,7 +154,15 @@ module.exports = {
         ],
         // 시안E 2차(2026-12-07 이다결 님 지시): look.heroPhoto 일 때 장면마다의 실물 사진 [사진 번호, 사진 자리] — 순서는 items 와 같다. 사진 설명(alt)은 tools/build.js PHOTOS 그대로
         // 셋째 값(있으면) = 좁은 화면(860px 이하)에서 사진 높이 — M02 는 118% 로 키워 아래쪽 차량 번호판이 화면 밖으로 나가게 한다(이다결 님 2026-12-07 '번호판 가려 줘', 사진 파일은 그대로)
-        photos: [['M02', '50% 40%', '118%'], ['R01', '50% 62%'], ['W05', '50% 60%'], ['HF02', '50% 45%']]
+        photos: [['M02', '50% 40%', '118%'], ['R01', '50% 62%'], ['W05', '50% 60%'], ['HF02', '50% 45%']],
+        /* 시안E 4차(2026-12-08 이다결 님 지시): look.heroReel 일 때 네 장면 — big 큰 글자 네 칸 · line 아래 한 줄 · say 화면 낭독기가 큰 글자 대신 읽는 말(없으면 big) · photo 사진 번호 · pos 사진 자리.
+           { } 는 근거 자리에서 읽어 채운다(tools/build.js heroReelStage 의 설명). 넷째 장면의 '안전제일'은 사진 속 안전모에 보이는 표시라 사진과 글자를 함께만 바꾼다 */
+        reel: [
+          { big: '{founded}', line: '{item0}', photo: 'HF02', pos: '50% 52%' },
+          { big: '{lab}', line: '{item1}', photo: 'W05', pos: '50% 52%' },
+          { big: '{robotFrom}', line: '{robotJob}', say: '{robotPeriod}', photo: 'R26', pos: '60% 74%' },
+          { big: '안전제일', line: '{slogan}', photo: 'M06', pos: '50% 58%' }
+        ]
       },
       stripTitle: '위험한 공간에는 로봇이 먼저 들어갑니다',   // 42차: 손님에게 하는 말로(예전 '신정개발이 일하는 순서')
       hintPc: '로봇 준비부터 폐기물 처리까지, 현장에서 일하는 다섯 단계',   // 42차: 사용법 안내('마우스를 올리면…') 대신 내용 한 줄
@@ -551,6 +559,9 @@ module.exports = {
     /* 시안E 2차 (2026-12-07 이다결 님 지시 '사진 첫 화면'): 메인 첫 화면을 실물 사진 네 장면 + 지나가는 발주처 줄로. false 면 1차 모습(큰 숫자 + 탭 + 발주처 줄)
        hero.flow.years.on 이 true 일 때만 듣는다. 사진은 hero.flow.years.photos, 움직임은 js/hero-photo.js */
     heroPhoto: true,
+    /* 시안E 4차 (2026-12-08 이다결 님 지시 '가 안 고친 것'): 메인 첫 화면 사진 무대를 굴러 바뀌는 큰 글자 네 칸 + 좌우 화살표로. 저절로 넘어가지 않는다. false 면 2차 모습(heroPhoto)
+       heroPhoto 가 true 일 때만 듣는다. 장면은 hero.flow.years.reel, 움직임은 js/hero-reel.js */
+    heroReel: true,
     svcDetailTop: false,                   // 2026-11-01 이다결 님 결정: 사업분야 상세 5쪽은 공통 머리글 · 다섯 분야 큰 줄 없이 분야 이름부터(목록 페이지 services.html 은 그대로). true 면 16차 모양
     finder: true,                          // 시안C 3차(안 B): 사업분야 전체 보기 첫 구역을 '설비로 찾기'로. false 면 예전 카드 격자
     chartLayout: 'compact',                // 시안C 5차: 메인 사업분야 차트 배치 — 'compact' = 간결판(설명 문장 없이 현장·투입 두 줄, 휴대폰은 한 장씩 가로 넘김) · 'five' = 다섯 칸 같은 크기(안 A, 4차-1) · 'lead' = 큰 카드 1 + 작은 카드 4(안 B, 4차)
