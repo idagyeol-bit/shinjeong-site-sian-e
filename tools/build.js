@@ -3020,10 +3020,22 @@ const heroPhotoOn = () => !!(CFG.look && CFG.look.heroPhoto) && CFG.frame.hero =
    장면은 hero.flow.years.reel. 글자는 손으로 치지 않고 근거 자리에서 읽는다 — {founded} · {lab} 연혁, {item0} · {item1} years.items 의 설명, {robotFrom} · {robotPeriod} · {robotJob} clients 의 로봇 투입 공사(무인 솔루션 쪽과 같은 글), {slogan} 무인 솔루션 쪽 머리의 회사 표어.
    글자로 된 큰 글자(안전제일)는 그 장면 사진의 설명(alt)에 있는 말이어야 한다 — 사진과 글자는 함께만 바꾼다. 움직임 js/hero-reel.js, 모양 css/site.css 맨 아래 '시안E 4차' */
 const heroReelOn = () => heroPhotoOn() && !!CFG.look.heroReel;
+/* 시안E 5차 (2026-12-08 이다결 님 지시 '글만 시안D의 글로', 설정 look.heroReelD — look.heroReel 이 켜져 있을 때만): 네 장면의 글을 hero.flow.years.items(시안D 첫 화면의 글)에서 읽는다. 장면은 hero.flow.years.reelD, 사진과 움직임은 4차 그대로.
+   단위가 없는 줄(연도 네 자리)은 4차처럼 네 칸에 한 자씩. 단위가 있는 줄(5 세대 · 170 여 건)은 숫자와 단위를 가운데 한 덩어리로 붙인다 —
+   숫자마다 자기 칸에서 굴러 들어오되, 칸 안에 그 줄의 글 전체를 넣고 자기 글자만 보이게 한 뒤 칸을 무대 가운데로 옮긴다(--n = 가운데까지 반 칸 몇 개). 그래서 글꼴이 달라도 글자 사이가 벌어지지 않는다. 모양 css/site.css 맨 아래 '시안E 5차' */
+const heroReelDOn = () => heroReelOn() && !!CFG.look.heroReelD;
 function heroReelStage(y, vars) {
-  const K = CFG.clients, R = y.reel || [];
+  const K = CFG.clients, D = heroReelDOn(), R = (D ? y.reelD : y.reel) || [];
   const V = Object.assign({}, vars, { item0: fill(y.items[0][2], vars), item1: fill(y.items[1][2], vars), robotPeriod: K.robotPeriod, robotFrom: K.robotPeriod.split('~')[0], robotJob: `${K.copy.robotTitle} ${K.robotTotal}건`, slogan: CFG.pages.unmanned.quote.replace(/[“”"]/g, '').replace(/\.$/, '') });
   const S = R.map((r, i) => {
+    if (D) {   // 5차: 글은 items 에서
+      const p = P(r.photo), it = y.items[r.item];
+      if (!p || /^(AI|U)\d/.test(r.photo)) configError(`hero.flow.years.reelD 의 사진 ${r.photo} 은(는) 쓸 수 없습니다(사진 목록에 있는 실물 사진만).`);
+      if (!it) configError(`hero.flow.years.reelD 장면 ${i + 1}: items 에 ${r.item}째 줄이 없습니다.`);
+      const num = fill(it[0], V), unit = fill(it[1] || '', V), big = Array.from(num), line = fill(it[2], V);
+      if (!/^\d+$/.test(num) || (unit ? big.length > 3 : big.length !== 4) || /[{}]/.test(unit + line)) configError(`hero.flow.years.reelD 장면 ${i + 1}: 큰 글자는 숫자여야 하고, 단위가 없으면 네 자리 · 단위가 있으면 세 자리까지입니다 (${num}${unit} · ${line}).`);
+      return { p, pos: r.pos, big, unit, line, say: num + unit };
+    }
     const p = P(r.photo), big = Array.from(fill(r.big, V)), o = { p, pos: r.pos, big, line: fill(r.line, V), say: fill(r.say || r.big, V) };
     if (!p || /^(AI|U)\d/.test(r.photo)) configError(`hero.flow.years.reel 의 사진 ${r.photo} 은(는) 쓸 수 없습니다(사진 목록에 있는 실물 사진만).`);
     if (big.length !== 4 || /[{}]/.test(big.join('') + o.line + o.say)) configError(`hero.flow.years.reel 장면 ${i + 1}: 큰 글자는 네 칸이어야 하고, 자리표시가 모두 채워져야 합니다 (${big.join('')} · ${o.line}).`);
@@ -3033,12 +3045,19 @@ function heroReelStage(y, vars) {
   if (S.length < 2) configError('hero.flow.years.reel 에 장면이 둘 이상 있어야 합니다.');
   const no = (n) => String(n).padStart(2, '0');
   const pic = ({ p, pos }, i) => { const d = i ? 'data-' : '', f = (w) => `assets/photos/${p.id}-${w}.jpg`; return `<img ${d}src="${f(p.sizes.find((w) => w >= 1600) || p.sizes[p.sizes.length - 1])}" ${d}srcset="${p.sizes.map((w) => `${f(w)} ${w}w`).join(', ')}" sizes="100vw" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" decoding="async" draggable="false"${i ? '' : ' fetchpriority="high"'} style="object-position:${esc(pos)}">`; };
+  /* 큰 글자 한 칸 — 단위가 있는 줄: 한 자리 숫자는 둘째 칸, 세 자리는 첫째~셋째 칸에서 굴러 들어온다. 나머지 칸은 비운다 */
+  const cell = (s, c) => {
+    if (!s.unit) return `<span>${esc(s.big[c])}</span>`;
+    const n = s.big.length, j = c - Math.floor((4 - n) / 2);
+    if (j < 0 || j >= n) return '<span></span>';
+    return `<span class="hr-g" style="--n:${3 - 2 * c}"><b>${s.big.map((d, q) => `<i${q === j ? ' class="v"' : ''}>${esc(d)}</i>`).join('')}<i class="u${j === n - 1 ? ' v' : ''}">${esc(s.unit)}</i></b></span>`;
+  };
   const nav = (cls, label, d) => `<button type="button" class="hr-nav ${cls}" aria-label="${label}" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></i></button>`;
   return `<div class="hr-st" id="hr" role="group" aria-roledescription="carousel" aria-label="${esc(C.brand)} 소개 네 장면" tabindex="0">
 ${S.map((s, i) => `<div class="hr-sc${i ? '' : ' on'}" style="--mv:hr-mv${'ABCD'[i % 4]}">${pic(s, i)}</div>`).join('\n')}
 <div class="hr-shade"></div>
 <div class="hr-ui"><h1 id="hxt" class="hr-k">${esc(fill(y.title, V))}</h1>
-<div class="hr-reels" aria-hidden="true">${[0, 1, 2, 3].map((c) => `<div class="hr-reel">${S.map((s) => `<span>${esc(s.big[c])}</span>`).join('')}</div>`).join('')}</div>
+<div class="hr-reels${S.some((s) => s.unit) ? ' hr-reels--u' : ''}" aria-hidden="true">${[0, 1, 2, 3].map((c) => `<div class="hr-reel">${S.map((s) => cell(s, c)).join('')}</div>`).join('')}</div>
 <div class="hr-txs" aria-live="polite">${S.map((s, i) => `<p class="hr-tx${i ? '' : ' on'}"><span class="hr-sr">${esc(s.say)} </span>${esc(s.line)}</p>`).join('')}</div></div>
 ${nav('hr-prev', '이전 장면', 'M20 12H5M11 5l-7 7 7 7')}${nav('hr-next', '다음 장면', 'M4 12h15M13 5l7 7-7 7')}
 <p class="hr-idx" aria-hidden="true">${no(1)} / ${no(S.length)}</p><p class="hr-cap" aria-hidden="true">${esc(S[0].p.alt)}</p></div>`;

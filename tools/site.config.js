@@ -162,6 +162,15 @@ module.exports = {
           { big: '{lab}', line: '{item1}', photo: 'W05', pos: '50% 52%' },
           { big: '{robotFrom}', line: '{robotJob}', say: '{robotPeriod}', photo: 'R26', pos: '60% 74%' },
           { big: '안전제일', line: '{slogan}', photo: 'M06', pos: '50% 58%' }
+        ],
+        /* 시안E 5차(2026-12-08 이다결 님 지시 '글만 시안D의 글로'): look.heroReelD 일 때 네 장면 — 글은 손으로 치지 않고 위 items(시안D 첫 화면의 글)에서 읽는다.
+           item = items 의 몇째 줄(0부터) · photo 사진 번호 · pos 사진 자리. 사진 넷과 자리는 4차 reel 과 같다(이다결 님: 사진은 그대로).
+           단위가 있는 줄(세대 · 여 건)은 숫자와 단위를 가운데 한 덩어리로 붙여 보여 준다(tools/build.js heroReelStage 의 설명) */
+        reelD: [
+          { item: 0, photo: 'HF02', pos: '50% 52%' },
+          { item: 1, photo: 'W05', pos: '50% 52%' },
+          { item: 2, photo: 'R26', pos: '60% 74%' },
+          { item: 3, photo: 'M06', pos: '50% 58%' }
         ]
       },
       stripTitle: '위험한 공간에는 로봇이 먼저 들어갑니다',   // 42차: 손님에게 하는 말로(예전 '신정개발이 일하는 순서')
@@ -562,6 +571,9 @@ module.exports = {
     /* 시안E 4차 (2026-12-08 이다결 님 지시 '가 안 고친 것'): 메인 첫 화면 사진 무대를 굴러 바뀌는 큰 글자 네 칸 + 좌우 화살표로. 저절로 넘어가지 않는다. false 면 2차 모습(heroPhoto)
        heroPhoto 가 true 일 때만 듣는다. 장면은 hero.flow.years.reel, 움직임은 js/hero-reel.js */
     heroReel: true,
+    /* 시안E 5차 (2026-12-08 이다결 님 지시 '글만 시안D의 글로'): 굴러 바뀌는 첫 화면의 글을 시안D 첫 화면의 글(1992 설립 · 2017 기업부설연구소 설립 · 5세대 · 170여 건)로. 사진 · 글자 모양 · 움직임은 4차 그대로. false 면 4차 모습
+       heroReel 이 true 일 때만 듣는다. 장면은 hero.flow.years.reelD */
+    heroReelD: true,
     svcDetailTop: false,                   // 2026-11-01 이다결 님 결정: 사업분야 상세 5쪽은 공통 머리글 · 다섯 분야 큰 줄 없이 분야 이름부터(목록 페이지 services.html 은 그대로). true 면 16차 모양
     finder: true,                          // 시안C 3차(안 B): 사업분야 전체 보기 첫 구역을 '설비로 찾기'로. false 면 예전 카드 격자
     chartLayout: 'compact',                // 시안C 5차: 메인 사업분야 차트 배치 — 'compact' = 간결판(설명 문장 없이 현장·투입 두 줄, 휴대폰은 한 장씩 가로 넘김) · 'five' = 다섯 칸 같은 크기(안 A, 4차-1) · 'lead' = 큰 카드 1 + 작은 카드 4(안 B, 4차)
