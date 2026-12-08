@@ -12,7 +12,7 @@
    (2차 · 6차 값은 7차에 기본판으로 옮겨졌다. 아래에 남겨 두어도 결과는 같다) */
 module.exports = {
   label: '시험 시안',
-  look: { svcLean: true, svcProof: true, casesOpen: true, clients: true, oneHome: true, scrollMotion: true, newsTop: true, mobileTidy: true, ethicsPage: true, heroPhoto: true, heroReel: true, heroReelD: true },   // 시안D 10차: svcProof · casesOpen · 11차: clients · 12차: oneHome · 13차: scrollMotion · 15차: newsTop · 16차: mobileTidy (기본판과 같음)
+  look: { svcLean: true, svcProof: true, casesOpen: true, clients: true, oneHome: true, scrollMotion: true, newsTop: true, mobileTidy: true, ethicsPage: true, heroPhoto: true, heroReel: true, heroReelD: true, heroReelPick: true },   // 시안D 10차: svcProof · casesOpen · 11차: clients · 12차: oneHome · 13차: scrollMotion · 15차: newsTop · 16차: mobileTidy (기본판과 같음)
   hero: {
     flow: {
       years: { on: true },

@@ -6501,3 +6501,11 @@ main.s6l-list .finder__rec{font-size:14px;color:#2f8f31;font-variant-numeric:tab
   @media (max-width:640px){#hx .hr-reels--u .hr-reel{--hr-half:calc((100vw - 2 * 24px - 12px - .834em) / 6)}}
 }
 @media (max-width:860px){#hx .hr-cap{display:none}}   /* 좁은 화면에서 긴 사진 설명이 쪽 번호(03 / 04)를 덮지 않게 — 4차에서는 640px 이하만 숨겨 700~800px 에서 셋째 장면 설명이 쪽 번호와 겹쳤다 */
+/* ===== 시안E 6차 (2026-12-08 이다결 님 지시 '1번 · 4번 사진을 회사 사진에서 다시 고름', 설정 look.heroReelPick): 사진을 키워서 보여 줄 자리를 화면 너비별로 잡는 장면(.hr-fit) =====
+   사진 칸을 무대보다 --z 배 크게 만들고(넘치는 부분은 무대가 자른다), --ox · --oy 로 넘친 부분 중 어느 쪽을 보여 줄지, --pos 로 사진 자리를, --org 로 천천히 커지고 작아질 때 움직이지 않는 점을 정한다. 사진 파일은 그대로다.
+   값은 tools/site.config.js hero.flow.years.reelPick 의 fit. 1000px 이하(무대 높이가 480px 로 멈추는 너비)는 -t, 720px 이하(사진이 높이에 맞춰지는 너비)는 -p 값을 쓴다. 없으면 앞 단계 값.
+   M02(본사 건물): 차량 번호판은 화면 밖, 회사 이름 간판은 숫자 '1' 왼쪽, 건물 위 글귀는 제목 위. 1001px 이상의 --pos 는 화면 너비로 잡는다 — 무대 높이가 700px 로 멈추는 넓은 화면에서도 글귀가 제목 위에 남게. */
+#hx .hr-sc.hr-fit{--fz:var(--z,1);--fx:var(--ox,50%);--fy:var(--oy,50%);--fp:var(--pos,50% 50%);--fo:var(--org,50% 50%)}
+@media (max-width:1000px){#hx .hr-sc.hr-fit{--fz:var(--z-t,var(--z,1));--fx:var(--ox-t,var(--ox,50%));--fy:var(--oy-t,var(--oy,50%));--fp:var(--pos-t,var(--pos,50% 50%));--fo:var(--org-t,var(--org,50% 50%))}}
+@media (max-width:720px){#hx .hr-sc.hr-fit{--fz:var(--z-p,var(--z-t,var(--z,1)));--fx:var(--ox-p,var(--ox-t,var(--ox,50%)));--fy:var(--oy-p,var(--oy-t,var(--oy,50%)));--fp:var(--pos-p,var(--pos-t,var(--pos,50% 50%)));--fo:var(--org-p,var(--org-t,var(--org,50% 50%)))}}
+#hx .hr-sc.hr-fit img{left:calc(var(--fx) * (1 - var(--fz)));top:calc(var(--fy) * (1 - var(--fz)));right:auto;bottom:auto;width:calc(100% * var(--fz));height:calc(100% * var(--fz));object-position:var(--fp);transform-origin:var(--fo)}
