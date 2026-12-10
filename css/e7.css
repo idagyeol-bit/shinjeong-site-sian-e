@@ -1,0 +1,249 @@
+/* ============================================================================
+   css/e7.css — 시안E 7차 (2026-12-11 이다결 님 지시 '예상 완성본 2차를 실제 사이트에', 설정 look.lightUnified)
+   css/site.css 뒤에 얹는다. 모든 규칙은 <html class="nx"> 일 때만 듣는다(스위치를 끄면 6차 모습 그대로).
+   규칙: 흰 바탕 + 아주 옅은 면 하나 + 남색 글 + 초록 강조. 남색 '바탕 면'은 쓰지 않는다
+        (어두울 수 있는 것은 사진과 영상뿐). 글 · 숫자는 그대로, 모양만.
+   메인 첫 화면(사진 무대 · 주요 발주처 줄)의 모양은 건드리지 않는다.
+   ========================================================================== */
+html.nx{
+  --nx-soft:#f3f6f7; --nx-soft2:#e8edf0; --nx-ink:#0e1a26; --nx-navy:#0e2e4a; --nx-text:#424a52; --nx-mute:#646c74; --nx-line:#dde3e6;
+  --nx-green:#2f8f31; --nx-green-d:#27792a; --nx-green-l:#47a948; --nx-green-t:#27792a; --nx-r:16px;
+  --nx-in:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));   /* 화면 끝에서 본문이 시작하는 곳까지 */
+  --nx-ez:cubic-bezier(.22,1,.36,1);
+}
+.nx .nx-nb{white-space:nowrap}
+.nx .nx-h2{margin:10px 0 0;font-size:clamp(27px,3vw,44px);font-weight:800;line-height:1.22;letter-spacing:-.035em;color:var(--nx-ink)}
+
+/* ── 메인 홈 ① 사업분야: 다섯 줄 + 큰 사진 ──────────────────────────────────── */
+.nx .nxb{padding:clamp(72px,8.5vw,128px) 0 clamp(52px,6vw,92px);overflow-x:clip}
+.nx .nxb__in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(32px,5vw,80px);align-items:center}
+.nx .nxb__list{margin:clamp(24px,2.8vw,42px) 0 0;padding:0;list-style:none;border-top:1px solid var(--nx-line)}
+.nx .nxb__row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;column-gap:16px;padding:17px 0 17px 20px;border-bottom:1px solid var(--nx-line);color:var(--nx-ink);text-decoration:none}
+.nx .nxb__row::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:2px;background:var(--nx-green-l);transform:scaleY(0);transform-origin:50% 0;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.nx .nxb__row.is-on::before{transform:scaleY(1)}
+.nx .nxb__n{grid-column:1;font-size:clamp(19px,1.6vw,23px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.nx .nxb__e{grid-column:1;font-size:15px;line-height:1.5;color:var(--nx-mute)}
+.nx .nxb__rec{grid-column:1;display:block;max-height:0;overflow:hidden;opacity:0;font-size:14px;font-weight:700;line-height:1.5;color:var(--nx-green-t);transition:max-height .4s ease,opacity .3s ease,margin-top .4s ease}
+.nx .nxb__row.is-on .nxb__rec{max-height:3.2em;opacity:1;margin-top:6px}
+.nx .nxb__a{grid-column:2;grid-row:1/span 3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--nx-line);color:var(--nx-navy);font-style:normal;transition:background .3s,border-color .3s,color .3s}
+.nx .nxb__row.is-on .nxb__a,.nx .nxb__row:focus-visible .nxb__a{background:var(--nx-green);border-color:var(--nx-green);color:#fff}
+.nx .nxb__th{display:none}
+.nx .nxb__more{margin:22px 0 0}
+.nx .nxb__r{margin-right:calc(-1*var(--nx-in))}
+.nx .nxb__ph{position:relative;height:clamp(400px,43vw,640px);border-radius:var(--nx-r) 0 0 var(--nx-r);overflow:hidden;background:var(--nx-soft2)}
+.nx .nxb__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity .5s ease,transform 1.3s var(--nx-ez)}
+.nx .nxb__ph img.is-on{opacity:1;transform:none}
+.nx .nxb__cap{display:flex;justify-content:space-between;gap:16px;margin:12px var(--nx-in) 0 2px;font-size:13.5px;line-height:1.5;color:var(--nx-mute)}
+.nx .nxb__idx{flex:none;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nx .nxb__idx b{font-weight:700;color:var(--nx-ink)}
+@media (max-width:900px){
+  .nx .nxb__in{grid-template-columns:minmax(0,1fr)}
+  .nx .nxb__r{display:none}
+  .nx .nxb__row{grid-template-columns:96px minmax(0,1fr) 18px;column-gap:14px;padding:13px 0}
+  .nx .nxb__row::before{display:none}
+  .nx .nxb__th{display:block;grid-column:1;grid-row:1/span 3;width:96px;height:72px;border-radius:10px;object-fit:cover}
+  .nx .nxb__n,.nx .nxb__e,.nx .nxb__rec{grid-column:2}
+  .nx .nxb__n{font-size:18px}
+  .nx .nxb__e{font-size:14px}
+  .nx .nxb__rec{max-height:none;opacity:1;margin-top:2px;font-size:13px}
+  .nx .nxb__a{grid-column:3;width:18px;height:18px;border:0;background:none!important;color:var(--nx-mute)!important}
+}
+
+/* ── 메인 홈 ② 로봇이 먼저: 제목 → 회사의 말 한 줄 → 사진 한 쌍 → 링크 하나 ──────────
+   읽을 곳은 위에서 아래로 한 줄기뿐. 사진은 자르지 않고(3:2 그대로) 같은 크기로, 이름표는 사진 바로 아래. */
+.nx .nxh{padding:clamp(40px,5vw,76px) 0 clamp(64px,7.4vw,112px)}
+.nx .nxh__q{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-size:clamp(16px,1.35vw,19px);font-weight:700;line-height:1.5;letter-spacing:-.025em;color:var(--nx-navy)}
+.nx .nxh__q::before{content:"";flex:none;width:22px;height:2px;background:var(--nx-green-l)}
+.nx .nxh__pair{margin-top:clamp(24px,3vw,44px);gap:clamp(14px,1.7vw,24px)}
+.nx .nxh__pair .um-pair__ph{aspect-ratio:3/2}
+@media (min-width:861px) and (max-height:800px){.nx .nxh__pair .um-pair__ph{aspect-ratio:5/3}}      /* 화면이 낮은 노트북: 제목부터 이름표까지 한 화면에 들어오게 사진만 조금 낮춘다 */
+.nx .nxh__more{margin:clamp(18px,2.2vw,30px) 0 0}
+
+/* 안 · 밖 사진 한 쌍(메인 홈과 무인 솔루션 쪽 머리가 같은 부품): 사진 아래 선과 이름표 색 = 초록(설비 안 · 로봇) / 짙은 글자색(설비 밖 · 사람) */
+html.nx .um-pair__in{--zc:var(--nx-green-t,#27792a)}
+html.nx .um-pair__out{--zc:var(--nx-ink)}
+.nx .um-pair__ph{border-radius:var(--nx-r);background:var(--nx-soft2)}
+.nx .um-pair figcaption{border-top-width:2px}
+.nx .um-pair .um-k{color:var(--zc)!important;letter-spacing:.01em}
+.nx .um-pair figcaption b{font-size:clamp(15.5px,1.25vw,18px);font-weight:700;line-height:1.45;letter-spacing:-.02em;color:var(--nx-ink)!important}
+@media (max-width:860px){
+  .nx .um-pair figcaption{border-left-width:2px}
+  .nx .um-pair figcaption b{font-size:14.5px}
+}
+
+/* ── 바닥글: 밝고 낮게. 문의 한 줄 → 메뉴 → 회사 정보 ────────────────────────── */
+.nx .nf{background:var(--nx-soft);border-top:1px solid var(--nx-line);color:var(--nx-text)}
+.nx .nf-ask{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px clamp(32px,5vw,80px);align-items:end;padding:clamp(34px,3.6vw,52px) 0 clamp(30px,3.2vw,46px);border-bottom:1px solid var(--nx-line)}
+.nx .nf-ask__t{margin:12px 0 0;font-size:clamp(21px,2.15vw,31px);font-weight:700;line-height:1.38;letter-spacing:-.035em;color:var(--nx-ink)}
+.nx .nf-ask__tel{display:inline-block;font-size:clamp(34px,3.5vw,50px);font-weight:800;line-height:1.1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--nx-navy);text-decoration:none}
+.nx .nf-ask__hr{margin:6px 0 0;font-size:14px;color:var(--nx-mute)}
+.nx .nf-ask__act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:18px 0 0}
+.nx .nf-btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:10px;background:var(--nx-green);color:#fff;font-size:15.5px;font-weight:700;text-decoration:none;transition:background .2s}
+.nx .nf-btn:hover{background:var(--nx-green-d)}
+.nx .nf-btn svg{transition:transform .3s var(--nx-ez)}
+.nx .nf-btn:hover svg{transform:translateX(3px)}
+.nx .nf-ask__mail{font-size:15px;font-weight:600;color:var(--nx-navy);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a9b7c2}
+.nx .nf-main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px clamp(32px,5vw,80px);padding:clamp(26px,2.8vw,40px) 0 clamp(20px,2.4vw,32px)}
+.nx .nf-logo{display:inline-flex;align-items:center;gap:10px;color:var(--nx-ink);text-decoration:none}
+.nx .nf-logo b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.nx .nf-logo small{display:block;margin-top:2px;font-size:9px;font-weight:600;letter-spacing:.17em;color:var(--nx-mute)}
+.nx .nf-docs{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:20px 0 0;font-size:14px}
+.nx .nf-docs span{font-size:12.5px;font-weight:700;color:var(--nx-mute)}
+.nx .nf-docs a{font-weight:600;color:var(--nx-navy);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a9b7c2}
+.nx .nf-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 18px}
+.nx .nf-map h3{margin:0 0 9px;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.nx .nf-map h3 a{color:var(--nx-ink);text-decoration:none}
+.nx .nf-map ul{margin:0;padding:0;list-style:none}
+.nx .nf-map li a{display:block;padding:2px 0;font-size:14px;line-height:1.5;color:var(--nx-mute);text-decoration:none;transition:color .2s}
+.nx .nf-map a:hover{color:var(--nx-green-t)}
+.nx .nf-info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:center;padding:18px 0 26px;border-top:1px solid var(--nx-line);font-size:13px;color:var(--nx-mute)}
+.nx .nf-info address{display:flex;flex-wrap:wrap;gap:2px 18px;font-style:normal}
+.nx .nf-info address b{font-weight:800;color:var(--nx-ink)}
+.nx .nf-info address a{color:inherit;text-decoration:none}   /* 문의 줄이 없는 쪽의 회사 정보 줄에 남는 TEL · E-mail 링크 */
+.nx .nf-info address a:hover{color:var(--nx-ink);text-decoration:underline}
+.nx .nf-pol{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none}
+.nx .nf-pol a{color:var(--nx-text);text-decoration:none}
+.nx .nf-pol a.is-b{font-weight:800;color:var(--nx-ink)}
+.nx .nf-copy{margin:0;font-size:11.5px;letter-spacing:.03em}
+.nx .nf-top{justify-self:end;padding:6px 0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--nx-navy);cursor:pointer}
+@media (max-width:900px){
+  .nx .nf-ask{grid-template-columns:minmax(0,1fr);align-items:start}
+  .nx .nf-main{grid-template-columns:minmax(0,1fr)}
+  .nx .nf-map{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nx .nf-info{grid-template-columns:minmax(0,1fr)}
+  .nx .nf-top{justify-self:start}
+}
+@media (max-width:760px){
+  .nx .nf-map{display:none}            /* 시안D 16차와 같이: 휴대폰에서는 맨 위 메뉴와 같아 숨긴다 */
+  .nx .nf{padding-bottom:76px}          /* 아래 빠른 문의 줄 자리 */
+  .nx .nf-ask__tel{font-size:36px}
+}
+
+/* ── 하위 쪽 공통 ① 쪽 머리: 남색 바탕 → 옅은 면 + 남색 글 (한 가지 모양으로) ──────── */
+.nx .phero,.nx .s6l-top,.nx .cs9-head,.nx .um-top,.nx .c7-msg{background:var(--nx-soft)!important;background-image:none!important;color:var(--nx-text)!important;border-bottom:1px solid var(--nx-line)}
+.nx .phero::before,.nx .phero::after,.nx .s6l-top::before,.nx .s6l-top::after,.nx .cs9-head::before,.nx .cs9-head::after,.nx .um-top::before,.nx .um-top::after,.nx .c7-msg::before,.nx .c7-msg::after{display:none!important}
+.nx .phero h1,.nx .s6l-top h1,.nx .cs9-head h1,.nx .um-top h1,.nx .c7-msg h1,.nx .s6l-top__h{color:var(--nx-ink)!important}
+.nx .phero__lead,.nx .s6l-top__d,.nx .cs9-head__l,.nx .um-top__desc{color:var(--nx-text)!important;opacity:1!important}
+.nx .phero__crumb,.nx .phero__crumb a,.nx .cs9-head__crumb,.nx .cs9-head__crumb a,.nx .um-crumb,.nx .um-crumb a,.nx .c7-crumb,.nx .c7-crumb a,.nx .s6-crumb,.nx .s6-crumb a{color:var(--nx-mute)!important}
+.nx .phero__crumb [aria-current],.nx .cs9-head__crumb [aria-current],.nx .um-crumb [aria-current],.nx .c7-crumb [aria-current]{color:var(--nx-ink)!important}
+
+/* ── 하위 쪽 공통 ② 바닥글 앞 문의 띠 · 본문 속 남색 카드 → 밝게 ─────────────────── */
+.nx .s6-end,.nx .c7-end{background:#fff!important;background-image:none!important;color:var(--nx-text)!important;border-top:1px solid var(--nx-line)}
+.nx .s6-end::before,.nx .s6-end::after,.nx .c7-end::before,.nx .c7-end::after{display:none!important}
+.nx .s6-end h2,.nx .c7-end h2{color:var(--nx-ink)!important}
+.nx .s6-end p,.nx .c7-end p{color:var(--nx-text)!important;opacity:1!important}
+.nx .s6-end .s6-ch,.nx .s6-end .s6-ch i{color:var(--nx-green-t)!important;border-color:var(--nx-green-t)!important;background:transparent!important}
+.nx .s6-end ul{border-color:var(--nx-line)!important}
+.nx .s6-end li,.nx .s6-end li a{color:var(--nx-ink)!important;border-color:var(--nx-line)!important}
+.nx .s6-end li a small{color:var(--nx-mute)!important;opacity:1!important}
+.nx .s6-end li a svg{color:var(--nx-green-t)!important}
+.nx .c7-end__mail{background:#fff!important;border-color:var(--nx-line)!important;color:var(--nx-navy)!important}
+.nx .c7-end__mail *{color:inherit!important}
+.nx .s6-scene{background:var(--nx-soft)!important;background-image:none!important;color:var(--nx-text)!important;border:1px solid var(--nx-line);box-shadow:none!important}
+.nx .s6-scene::before,.nx .s6-scene::after{display:none!important}
+.nx .s6-scene h3,.nx .s6-scene h4,.nx .s6-scene b,.nx .s6-scene strong{color:var(--nx-ink)!important}
+.nx .s6-scene p,.nx .s6-scene li,.nx .s6-scene figcaption,.nx .s6-scene small{color:var(--nx-text)!important;opacity:1!important}
+.nx .s6-scene a{color:var(--nx-navy)!important}
+.nx .s6-scene .pins b,.nx .s6-scene .pins small{color:#fff!important}            /* 그림 위 이름표는 그림(어두운 영상) 위라 흰 글씨 그대로 */
+.nx .cq-side{background:var(--nx-soft)!important;background-image:none!important;color:var(--nx-text)!important;border:1px solid var(--nx-line);box-shadow:none!important}
+.nx .cq-side::before,.nx .cq-side::after{display:none!important}
+.nx .cq-side a,.nx .cq-side__tel a{color:var(--nx-navy)!important}
+.nx .cq-side__k{color:var(--nx-green-t)!important;opacity:1!important}
+.nx .cq-side__s,.nx .cq-side li,.nx .cq-side p{color:var(--nx-text)!important;opacity:1!important}
+.nx .cq-side__box{background:#fff!important;border-color:var(--nx-line)!important}
+.nx .cq-copy{background:#fff!important;border-color:var(--nx-line)!important;color:var(--nx-navy)!important}
+.nx .nf--noask .nf-ask{display:none}
+
+/* 쪽 머리 안의 글: 흰 글씨로 박혀 있던 것들을 모두 짙게(이름표 · 사진 위 글은 아래에서 다시 지정) */
+.nx .um-top :is(p,b,span,figcaption,li,a,small,blockquote),.nx .c7-msg :is(p,b,span,figcaption,li,a,small,blockquote),.nx .cs9-head :is(p,b,span,li,a,small),.nx .phero :is(p,b,span,li,a,small){color:var(--nx-text)!important;opacity:1!important}
+.nx .um-top__quote,.nx .c7-msg__q{color:var(--nx-navy)!important}
+/* 회사의 말 한 줄: 메인 홈 '로봇이 먼저' 구역과 무인 솔루션 쪽 머리가 같은 모양(초록 짧은 선 + 남색 굵은 글) */
+.nx .um-top__quote{gap:12px!important;margin-top:18px!important;font-size:clamp(15px,1.2vw,17px)!important;font-weight:700!important;line-height:1.5!important;letter-spacing:-.02em;color:var(--nx-navy)!important}
+.nx .um-top__quote::before{width:22px!important;height:2px!important;background:var(--nx-green-l)!important}
+.nx .c7-ph figcaption{color:#fff!important}
+.nx .cs9-head__all svg{color:var(--nx-green-t)!important}
+.nx .nw5-by__k b{color:var(--nx-ink)!important}
+.nx .nw5-by__l li{color:var(--nx-navy)!important;border-color:var(--nx-line)!important;background:#fff!important}
+
+/* 메인 첫 화면(사진 네 장면 + 발주처 줄)은 그대로. 그 뒤에 깔려 있던 남색 바탕(다섯 단계용)만 걷는다 */
+.nx #hx{padding-bottom:0!important;background:#fff!important}
+.nx #hx::before,.nx #hx::after{display:none!important}
+.nx #hx>.hxsky{display:none!important}
+
+/* ── 하위 쪽 공통 ③ 쪽 머리의 '틀'도 한 가지로 ─────────────────────────────
+   위치 표시(홈 › …) → 초록 점 이름표 → 큰 제목 → 설명.  자리 · 글자 크기 · 간격을 15쪽이 같게.
+   제목 아래 초록 막대는 뺀다(초록 점 이름표가 같은 일을 한다 — 메인 홈 구역 머리와도 같은 모양). */
+html.nx{--nx-hpt:clamp(26px,3.9vw,56px);--nx-hpb:clamp(28px,3.9vw,56px);--nx-h1:clamp(30px,3.6vw,52px)}
+.nx .phero{padding:calc(var(--header-h) + var(--nx-hpt)) 0 var(--nx-hpb)!important}
+.nx .um-top{padding-top:var(--header-h)!important}
+.nx .um-top__in{padding-block:var(--nx-hpt) var(--nx-hpb)!important;align-items:start!important}
+.nx .cs9-head>.wrap{padding-top:var(--nx-hpt)!important;padding-bottom:var(--nx-hpb)!important}
+.nx .s6l-top>.wrap{padding-top:var(--nx-hpt)!important}
+.nx .s6l-top--list>.wrap{padding-bottom:var(--nx-hpb)!important}
+.nx .c7-msg__t{padding-top:var(--nx-hpt)!important}
+/* 위치 표시 */
+.nx :is(.phero__crumb,.cs9-head__crumb,.um-crumb,.c7-crumb,.nx-crumb){display:flex!important;align-items:center;gap:8px;min-height:24px;margin:0 0 18px!important;font-size:13.5px!important;line-height:1.4!important;color:var(--nx-mute)!important}
+.nx .nx-crumb a{color:var(--nx-mute);text-decoration:none}
+.nx .nx-crumb a:hover{color:var(--nx-navy)}
+.nx .nx-crumb [aria-current]{color:var(--nx-ink);font-weight:600}
+/* 초록 점 이름표 (구역 머리의 .h24-k 와 같은 모양) */
+.nx :is(.phero,.cs9-head,.um-top) h1 small,.nx .s6l-top__k,.nx .c7-msg h1{display:flex!important;align-items:center;gap:10px!important;margin:0 0 16px!important;font-size:14px!important;font-weight:800!important;line-height:1.3!important;letter-spacing:.01em!important;color:var(--nx-navy)!important;opacity:1!important}
+.nx .s6l-top__k a,.nx .c7-msg h1 span{color:inherit!important;font-weight:inherit!important;text-decoration:none}
+.nx .s6l-top__k span{font-weight:600!important;color:var(--nx-mute)!important;font-variant-numeric:tabular-nums}
+.nx :is(.phero,.cs9-head,.um-top) h1 small::before,.nx .s6l-top__k::before,.nx .c7-msg h1::before{content:""!important;flex:none;width:8px!important;height:8px!important;border-radius:50%;background:var(--nx-green-l)!important;box-shadow:0 0 0 4px rgba(71,169,72,.18)!important}
+/* 큰 제목 */
+.nx :is(.phero,.cs9-head,.um-top) h1,.nx .s6l-top h1:not(.s6l-top__k),.nx .s6l-top__h{margin:0!important;font-size:var(--nx-h1)!important;font-weight:800!important;line-height:1.16!important;letter-spacing:-.04em!important;color:var(--nx-ink)!important}
+.nx :is(.phero,.cs9-head,.um-top,.s6l-top) h1::after,.nx .s6l-top__h::after,.nx .c7-msg__q::after{display:none!important}
+/* 설명 */
+.nx :is(.phero__lead,.s6l-top__d,.cs9-head__l,.um-top__desc){margin:18px 0 0!important;max-width:44em!important;font-size:17px!important;line-height:1.75!important;color:var(--nx-text)!important}
+/* 어긋나던 두 곳: 사업분야 목록(위 3px 선) · 소식(따로 잡힌 작은 머리) */
+.nx main.s6l-list{border-top:0!important}
+html.nx body .phero.nw5-head{padding:calc(var(--header-h) + var(--nx-hpt)) 0 var(--nx-hpb)!important}
+html.nx body .phero.nw5-head .phero__crumb{margin:0 0 18px!important}
+html.nx body .phero.nw5-head h1{font-size:var(--nx-h1)!important;white-space:normal}
+html.nx body .phero.nw5-head h1 small{margin-bottom:16px!important}
+/* 사업분야 상세: 이름표 안의 링크가 휴대폰에서 44px로 커져 제목이 밀리던 것 */
+.nx .s6l-top__k a{display:inline!important;min-height:0!important;padding:0!important}
+@media (max-width:860px){
+  .nx :is(.phero__lead,.s6l-top__d,.cs9-head__l,.um-top__desc){margin-top:14px!important;font-size:15.5px!important;line-height:1.7!important}
+}
+
+/* ── 하위 쪽 공통 ④ 색 가짓수 줄이기 + 작은 글자가 읽히게 ──────────────────────
+   · 초록 '글자'는 한 가지 짙은 초록(#27792a · 흰 바탕 명암비 5.45). 청록빛 초록(#128a4a)은 회사 초록으로 모은다.
+   · 파란 글자 · 파란 숫자(#12558c)는 남색으로(강조색은 초록 하나).
+   · 옅어서 잘 안 보이던 회색 글자는 한 가지 회색(#66707a · 5.04)으로.
+   · 점 · 선 · 버튼 바탕의 초록은 그대로(머리줄 '현장 문의' 버튼과 같은 색). 첫 화면(#hx)은 건드리지 않는다. */
+html.nx{--nx-green-t:#27792a;--cs-robot:#27792a;--cs-robot-l:#e9f5ea}
+html.nx :is(.s6,.u14,.um-top,.um-line,.um-nav,.um-details,.um-sec,.sv15,main.c7){--s6-g:#27792a;--um-g:#27792a;--sv-g:#27792a;--c7-g:#27792a;--s6-g-l:#e9f5ea;--sv-g-l:#e9f5ea}
+.nx main>:not(#hx){--brand:var(--nx-navy);--cs-num:var(--nx-navy);--ink:#0e1a26}
+.nx main :is(.finder__rec,.s6p-row>em,.s6p-tx>b>i,.s6-ch,.s6-ch i,.cso__k b,.cso__more>summary,.s6-lnk em,.s6l-sum dd a,.nxb__rec,.moB-li em){color:var(--nx-green-t)!important}
+.nx main :is(.s6l-sum dt,.s6l-d>summary>span,.cq-form small,.nr__note){color:var(--nx-mute)!important}
+html.nx .c7-hx__y:not(.is-key)>b{color:var(--nx-mute)}
+.nx .c7-msg__more{border-color:var(--nx-line)!important;background:#fff!important;color:var(--nx-navy)!important}     /* 휴대폰 '인사말 전체 보기' 버튼: 밝은 바탕 위에서 보이게(흰 글자 → 남색) */
+
+/* ── 하위 쪽 공통 ⑤ 모서리 · 버튼 · 링크를 몇 가지로 ───────────────────────────
+   모서리: 사진 · 카드 · 판 = 16px / 작은 그림 · 버튼 · 입력칸 = 10px / 고르는 칩 = 알약.  각진 상자(0px)는 쓰지 않는다. */
+html.nx{--rd:16px}
+.nx main :is(.finder__row,.s6l-sum,.scard,.projB-sector,.cso__ph,.c7-doc a){border-radius:var(--nx-r)!important}
+.nx main :is(.s6p-ph,.finder__th,.cq-side__box,.rl-th__b,.rl-b,textarea,input[type=text],input[type=email],input[type=tel],select){border-radius:10px!important}
+.nx main :is(.s6p-ph,.finder__th,.rl-th__b,.cso__ph,.projB-sector) img{border-radius:0!important}
+/* 버튼 ① 초록(가장 중요한 행동 하나): 높이 48 · 모서리 10 · 15.5px 굵게 */
+.nx :is(.c7-end__go,.btn.btn--fill,main .btn.btn--sm,.nf-btn){display:inline-flex!important;align-items:center;justify-content:center;gap:8px;height:48px!important;min-height:48px!important;padding:0 22px!important;border:0!important;border-radius:10px!important;background:var(--nx-green)!important;color:#fff!important;font-size:15.5px!important;font-weight:700!important;line-height:1!important}
+.nx :is(.c7-end__go,.btn.btn--fill,main .btn.btn--sm,.nf-btn):hover{background:var(--nx-green-d)!important}
+/* 버튼 ② 흰 바탕 + 선(그다음 행동): 같은 높이 · 같은 모서리 */
+.nx :is(.c7-end__mail,.cs9-head__all,.um-lnb__q){height:48px!important;min-height:48px!important;padding:0 18px!important;border:1px solid var(--nx-line)!important;border-radius:10px!important;background:#fff!important;color:var(--nx-navy)!important;font-size:15px!important;font-weight:700!important}
+.nx .cq-copy{border-radius:8px!important}
+/* 화살표 글 링크('… 보기 →')는 한 모양: 15px 굵게 · 남색 · 밑줄 없음 */
+.nx main :is(.tlink,.s6-scene__go,.rl-nx,.clu__go,.nt__go,.eth-go a,.h24-more){font-size:15px!important;font-weight:700!important;color:var(--nx-navy)!important;text-decoration:none!important}
+.nx main .rec__cat{font-weight:700!important;color:var(--nx-navy)!important}
+
+/* ── 하위 쪽 공통 ⑥ 구역 제목: 굵기 · 색은 하나, 크기는 두 단계 ──────────────────
+   큰 구역 제목 = 36px(화면이 좁으면 24px까지) / 작은 묶음 제목 = 22px.  둘 다 굵기 800 · 글자색 하나. */
+html.nx{--nx-h2:clamp(24px,2.5vw,36px);--nx-h3:clamp(19px,1.55vw,22px)}
+.nx main :is(.s6l-how>.wrap>h2,.um-vh h2,.c7-h2,.head h2,.s6-end h2,.c7-end h2,.rl-d__t h3){font-size:var(--nx-h2)!important;font-weight:800!important;line-height:1.24!important;letter-spacing:-.035em!important;color:var(--nx-ink)!important}
+.nx main :is(.clc h2,.clu h2,.nx-h h2,.c7-h3,.cq-form__h,.rl-sys__h h3,.s6p-more h3,.cso__tx h2,.eth-h,.s6-scene__t h3){font-size:var(--nx-h3)!important;font-weight:800!important;line-height:1.3!important;letter-spacing:-.03em!important;color:var(--nx-ink)!important}
+.nx main .projB-year h3{font-weight:800!important;color:var(--nx-navy)!important}
+/* 옅은 바탕 면도 한 가지 색으로(푸르스름한 회색 네 가지 → --nx-soft 하나) */
+.nx main :is(.c7-sec--soft,.pv__ne,.rl-b[aria-selected="true"],.rl-ex,.rl-sys,.s6-eff){background:var(--nx-soft)!important}
+/* 다듬기 (2026-12-11 이다결 님 "'홈' 글자부터 고쳐 줘"): 회사 소개 쪽 위치 표시의 '홈' — 예전 남색 바탕용 흰 글자(css/site.css 의 body .c7-msg .c7-crumb)가 위 규칙을 이겨 밝은 바탕에서 보이지 않았다. 다른 쪽의 위치 표시와 같은 색으로 */
+html.nx body .c7-msg .c7-crumb,html.nx body .c7-msg .c7-crumb a{color:var(--nx-mute)!important}

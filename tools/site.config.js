@@ -588,6 +588,9 @@ module.exports = {
     /* 시안E 6차 (2026-12-08 이다결 님 지시 '1번 · 4번 사진을 회사 사진에서 다시 고름'): 굴러 바뀌는 첫 화면의 1번 사진을 본사 건물(M02)로, 4번 사진을 석유화학 현장의 흡입차(HF02)로. 글 · 움직임 · 2번 · 3번 사진은 5차 그대로. false 면 5차 모습
        heroReelD 가 true 일 때만 듣는다. 장면은 hero.flow.years.reelPick */
     heroReelPick: true,
+    /* 시안E 7차 (2026-12-11 이다결 님 지시 '예상 완성본 2차를 실제 사이트에'): 밝은 바탕 하나 · 메인 홈 첫 화면 아래를 사업분야 + 로봇이 먼저 두 구역으로 ·
+       하위 쪽 머리 · 제목 · 색 · 모서리 · 버튼을 한 가지 틀로. heroReelPick 이 true 일 때만 듣는다. 틀 tools/e7.js, 모양 css/e7.css, 움직임 js/home-e7.js. false 면 6차 모습 */
+    lightUnified: true,
     svcDetailTop: false,                   // 2026-11-01 이다결 님 결정: 사업분야 상세 5쪽은 공통 머리글 · 다섯 분야 큰 줄 없이 분야 이름부터(목록 페이지 services.html 은 그대로). true 면 16차 모양
     finder: true,                          // 시안C 3차(안 B): 사업분야 전체 보기 첫 구역을 '설비로 찾기'로. false 면 예전 카드 격자
     chartLayout: 'compact',                // 시안C 5차: 메인 사업분야 차트 배치 — 'compact' = 간결판(설명 문장 없이 현장·투입 두 줄, 휴대폰은 한 장씩 가로 넘김) · 'five' = 다섯 칸 같은 크기(안 A, 4차-1) · 'lead' = 큰 카드 1 + 작은 카드 4(안 B, 4차)

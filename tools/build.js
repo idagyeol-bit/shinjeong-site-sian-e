@@ -11,6 +11,7 @@ const path = require('path');
 /* 40차: 바꾸는 손잡이(색·글꼴·모양·여백, 첫 화면, 메인 구역 순서와 문구, 메뉴와 공통 문구, 큰 틀)는 설정 파일 한 곳에 있다.
    사실(회사 정보·업무·실적·면허·장비·FAQ·숫자·사진 목록)은 이 파일에 그대로 둔다. */
 const BASE_CFG = require('./site.config.js');
+const E7 = require('./e7.js');   // 시안E 7차: 밝은 바탕 · 메인 홈 두 구역 · 쪽 머리 한 가지 틀 (look.lightUnified)
 /* 41차: 시안(tools/variants/<시안이름>.js)을 만드는 동안에는 CFG 가 "기본 설정 + 시안의 다른 점"으로 바뀌고 VARIANT 에 시안 정보가 들어간다.
    기본판을 만들 때는 CFG = 기본 설정, VARIANT = null. 페이지 함수들은 언제나 CFG 를 읽는다. */
 let CFG = BASE_CFG;
@@ -1332,7 +1333,7 @@ const COMPANY17 = {
   ],
   // [사진, 발명의 명칭, 특허 번호, 등록일]
   patents: [
-    ['PT01', '정합식 맨홀', '10-1736394', '2017.03.08'],
+    ['PT01', '정합식 맨홀', '10-1716394', '2017.03.08'],
     ['PT02', '관내부 무인 준설 처리 시스템', '10-1726660', '2017.04.07'],
     ['PT03', '스크류 바퀴를 구비한 수륙양용 준설로봇', '10-2066976', '2020.01.10'],
     ['PT04', '소형관로 준설로봇 및 그 운전방법', '10-2114302', '2020.05.18'],
@@ -4580,7 +4581,7 @@ pages['projects.html'] = () => head({
   file: 'projects.html', page: 'projects',
   title: `수행 이력 | ${C.brand}`,
   desc: '석유화학·정유 플랜트, 발전 설비, 상·하수도 현장에서 신정개발이 수행한 대표 이력입니다.' + (SHOW_SEARCH ? ' 분야를 선택하거나 검색해 살펴볼 수 있습니다.' : '') // 검색창을 숨기면 안내 문장도 뺀다
-}) + header('cases', null, 'projects.html') + `   /* 50차: 수행 이력은 적용 사례 아래 쪽 — 메뉴의 '적용 사례'에 밑줄 */
+}) + header('cases', null, 'projects.html') /* 50차: 수행 이력은 적용 사례 아래 쪽 — 메뉴의 '적용 사례'에 밑줄 */ + `
 <main id="main">
 ` + phero({
   kick: '수행 이력',
@@ -5516,6 +5517,9 @@ function dotFix(html) {
   return html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/).map((seg) => seg.startsWith('<') ? seg : seg.replace(/[^\s·<>()]+(?:·[^\s·<>()]+){2,}/g, (m) => m.split('·').join(' · '))).join('');
 }
 pageList().forEach((file) => { pageHtml[file] = dotFix(custVoice(pages[file]())); });
+/* 시안E 7차 (2026-12-11 이다결 님 지시, 설정 look.lightUnified — look.heroReelPick 이 켜져 있을 때만): 다 만든 쪽을 tools/e7.js 가 다시 놓는다 */
+const e7On = () => heroReelPickOn() && !!CFG.look.lightUnified;
+if (e7On()) E7.apply(pageHtml, { PHOTOS, fail: configError });
 
 /* 2) 시안마다 설정 확인 → 디자인 토큰 → 페이지 12쪽 (아직 쓰지 않는다). 하나라도 틀리면 여기서 멈추고 아무 파일도 쓰지 않는다 */
 const variantOut = loadVariants(ONLY).map((v) => {
@@ -5526,7 +5530,9 @@ const variantOut = loadVariants(ONLY).map((v) => {
   checkConfig();
   const css = tokensCss();
   const html = {};
-  pageList().filter((f) => f !== '404.html').forEach((f) => { html[f] = relocate(pages[f]()); });
+  pageList().filter((f) => f !== '404.html').forEach((f) => { html[f] = pages[f](); });
+  if (e7On()) E7.apply(html, { PHOTOS, fail: configError });   // 시안E 7차: 주소에 ../ 를 붙이기 전에
+  Object.keys(html).forEach((f) => { html[f] = relocate(html[f]); });
   return { name: v.name, label: v.label, css, html };
 });
 VARIANT = null;
